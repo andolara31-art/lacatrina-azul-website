@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/playfair-display/800.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+
+@theme {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  --color-noche: #0a0a0a;
+  --color-noche-2: #111113;
+  --color-noche-3: #17171a;
+  --color-hueso: #f5f0e8;
+  --color-hueso-2: #ebe3d3;
+
+  --color-azul-50: #eaf1ff;
+  --color-azul-100: #c3d5ff;
+  --color-azul-200: #8fb1ff;
+  --color-azul-300: #5a8aff;
+  --color-azul-400: #1a6bff;
+  --color-azul-500: #0b57e6;
+  --color-azul-600: #0840b0;
+  --color-azul-700: #072f7e;
+
+  --color-oro-50: #fbf3df;
+  --color-oro-100: #f3e2ad;
+  --color-oro-200: #e8cc77;
+  --color-oro-300: #d4a843;
+  --color-oro-400: #b8882b;
+  --color-oro-500: #8f6718;
+
+  --color-magenta: #c2185b;
+  --color-magenta-soft: #e8396f;
+
+  --color-background: var(--color-noche);
+  --color-foreground: var(--color-hueso);
+  --color-border: rgba(212, 168, 67, 0.15);
+
+  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+@keyframes shiny-text {
+  0%,
+  90%,
+  100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+  }
+  30%,
+  60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--color-noche);
+  color: var(--color-hueso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-oro-300);
+  color: var(--color-noche);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Grano sutil sobre secciones oscuras */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gradiente radial reutilizable para el hero */
+.hero-vignette {
+  background:
+    radial-gradient(ellipse at center, transparent 0%, rgba(10, 10, 10, 0.45) 55%, rgba(10, 10, 10, 0.95) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.2) 35%, rgba(10, 10, 10, 0.9) 100%);
+}
+
+/* Scrollbar fina y temática */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1a6bff, #d4a843);
+  border-radius: 8px;
+}
+
+/* Placeholder de form input */
+.input-dark {
+  @apply w-full rounded-xl border border-[var(--color-border)] bg-white/5 px-4 py-3 text-sm text-[var(--color-hueso)] placeholder:text-white/40 backdrop-blur-sm outline-none transition focus:border-[var(--color-azul-400)] focus:ring-2 focus:ring-[var(--color-azul-400)]/30;
+}
+
+/* Ocultar scrollbar en marquees */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
