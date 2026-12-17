@@ -1,54 +1,39 @@
 # La Catrina Azul
 
-Sitio web del restaurante **La Catrina Azul** — cocina mexicana con alma costarricense en La Recta, Palmares, Alajuela, Costa Rica.
+Carta digital y reservas de un restaurante mexicano en Palmares. El visitante puede explorar los platos, encontrar la ubicación y enviar una solicitud de mesa.
 
-- **Instagram:** [@lacatrinaazul](https://www.instagram.com/lacatrinaazul/)
-- **Teléfono / WhatsApp:** +506 6472 3165
-- **Delivery:** [Uber Eats](https://www.ubereats.com/cr-en/store/la-catrina-azul-palmares/T6q7e-NgVY-8SOhb9bGxCg)
-- **Horario:** Lun–Dom · hasta las 22:00
+[Abrir demo](https://lacatrina-azul-website.vercel.app) · [Vista móvil](docs/preview/mobile.jpg)
 
-## Stack
+![Vista de La Catrina Azul](docs/preview/desktop.jpg)
 
-- React 19 + TypeScript + Vite 8
-- Tailwind CSS v4 (`@theme` tokens)
-- Framer Motion (animaciones, parallax, scroll reveal)
-- Magic UI (BlurFade, AnimatedShinyText, Marquee, MagicCard, NumberTicker, BorderBeam) — reescritos contra `framer-motion`
-- Web3Forms para el formulario de reservaciones
-- Paleta de marca: negro `#0A0A0A`, azul eléctrico `#1A6BFF`, dorado `#D4A843`, hueso `#F5F0E8`, magenta `#C2185B`
+## Cómo funciona una reserva
 
-## Desarrollo
+[Reservation.tsx](src/components/sections/Reservation.tsx) recoge los datos de la mesa y envía un formulario a Web3Forms. Mientras espera la respuesta, desactiva el botón para evitar envíos duplicados. Si falla la petición, conserva los datos y anuncia el error. La confirmación de la mesa queda a cargo del restaurante.
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # tsc -b && vite build
-npm run preview  # previsualizar el build
+La carta está en [menu.ts](src/data/menu.ts). Cada plato se muestra con [SmartImage](src/components/shared/SmartImage.tsx), que gestiona la carga de imágenes. El [encabezado](src/components/sections/Navbar.tsx) adapta la navegación a pantallas pequeñas y devuelve el foco al botón al cerrar con Escape.
+
+**Tecnologías** · React, TypeScript, Vite, Tailwind CSS y Framer Motion.
+
+## Desarrollo local
+
+Con Node.js 24 y npm, ejecutá estos comandos desde la raíz del repositorio.
+
+```sh
+npm ci
+npm run dev
 ```
 
-## Estructura
+## Verificación
 
-```
-src/
-├── components/
-│   ├── magicui/          # BlurFade, AnimatedShinyText, Marquee, MagicCard, NumberTicker, BorderBeam
-│   ├── sections/         # Navbar, Hero, MenuStrip, Menu, About, Stats, Gallery, Testimonials, Reservation, Footer
-│   ├── shared/           # CatrinaMark, InstagramIcon, SmartImage
-│   └── WhatsAppFab.tsx
-├── data/                 # menu.ts, testimonials.ts
-├── lib/utils.ts
-├── App.tsx
-├── index.css             # @theme con tokens de marca + keyframes
-└── main.tsx
+```sh
+npm run lint
+npm run build
+npm run preview
 ```
 
-## Imágenes
+## Archivos de imagen
 
-Los componentes `SmartImage` aceptan un `src` (p. ej. `/images/menu/taco-pastor.png`) y un `fallback` visual en gradiente + icono Lucide. Esto significa que:
-
-- Si **colocas archivos reales** en `public/images/menu/` y `public/images/gallery/`, se cargan automáticamente.
-- Si **no hay archivos**, la web sigue luciendo coherente con placeholders temáticos en azul/dorado sobre negro.
-
-Paths esperados:
+Si una imagen no carga, `SmartImage` muestra el diseño alternativo de la tarjeta. Para sustituir las fotografías sin modificar el código, usá las siguientes rutas.
 
 ```
 public/images/hero-bg.png
@@ -64,7 +49,3 @@ public/images/gallery/catrina-corner.png
 public/images/gallery/ambiente.png
 public/images/gallery/barra.png
 ```
-
-## Reservaciones
-
-El formulario de reservaciones usa [Web3Forms](https://web3forms.com). La access key está en `src/components/sections/Reservation.tsx`. Al enviar, se dispara un correo al destinatario configurado en Web3Forms.

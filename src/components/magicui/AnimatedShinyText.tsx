@@ -15,7 +15,7 @@ export const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({
     <span
       style={{ ['--shiny-width' as string]: `${shimmerWidth}px` } as CSSProperties}
       className={cn(
-        'inline-block bg-clip-text text-transparent',
+        'inline-block bg-[#d4a843] bg-clip-text text-transparent motion-reduce:animate-none',
         'animate-[shiny-text_6s_cubic-bezier(.6,.6,0,1)_infinite]',
         '[background-size:var(--shiny-width)_100%] [background-repeat:no-repeat] [background-position:0_0]',
         '[background-image:linear-gradient(110deg,transparent_40%,#d4a843_50%,#f5f0e8_55%,#d4a843_60%,transparent_70%)]',
